@@ -1,11 +1,29 @@
-@import 'tailwindcss';
+/* Minimal application CSS for welcome page */
+:root {
+    --brand: #ef4444;
+    --bg: #f7f7f8;
+}
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
-
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+html,
+body {
+    height: 100%;
+}
+body {
+    margin: 0;
+    font-family: "Montserrat", Inter, system-ui, -apple-system, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: #111827;
+}
+.welcome-main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.welcome-main h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    color: var(--brand);
+    margin: 0;
 }
