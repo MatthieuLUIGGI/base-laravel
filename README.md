@@ -1,94 +1,104 @@
-# 🧱 Base Laravel – Guide de Réutilisation
+# 🧱 Base Laravel — Guide de démarrage réutilisable
 
-Ce dépôt sert de **base de démarrage rapide** pour mes futurs projets Laravel.  
-⚠️ **Ne pas modifier directement ce dépôt pour un nouveau projet.**  
-Suivre les étapes ci-dessous pour créer un nouveau projet propre à partir de cette base.
+Ce dépôt est une base de démarrage rapide pour de nouveaux projets Laravel. Ne modifiez pas directement cette base pour un projet final : créez-en une copie et personnalisez-la.
+
+Résumé rapide
+
+-   Cloner cette base dans un dossier séparé
+-   Supprimer l'historique Git de la base
+-   Initialiser un nouveau dépôt et pousser vers votre nouveau repo GitHub
+-   Installer les dépendances et configurer `.env`
 
 ---
 
-## 🚀 Étapes pour créer un nouveau projet
+## Prérequis
 
-### 1️⃣ Cloner la base dans un nouveau dossier
+-   Git
+-   PHP (compatible avec la version requise par Laravel dans `composer.json`)
+-   Composer
+-   Node.js & npm/yarn (pour les assets si nécessaire)
+-   (Optionnel) Docker
 
-Remplacer `nom-du-projet` par le nom souhaité :
+## Étapes détaillées (Windows - PowerShell)
 
-```bash
-git clone https://github.com/TON-USERNAME/base-laravel.git nom-du-projet
-cd nom-du-projet
+1. Cloner la base dans un nouveau dossier
+
+Remplacez `mon-projet` par le nom souhaité :
+
+```powershell
+git clone https://github.com/TON-USERNAME/base-laravel.git mon-projet
+cd 'mon-projet'
 ```
 
-2️⃣ Supprimer le dossier .git pour couper le lien avec la base
-rmdir .git -r -force
-👉 Cela permet d’avoir un nouveau projet indépendant, sans modifier la base.
+2. Supprimer l'historique Git de la base (détacher la copie)
 
-3️⃣ Initialiser un nouveau dépôt Git
+```powershell
+Remove-Item -Recurse -Force .git
+```
+
+3. Initialiser un nouveau dépôt Git local
+
+```powershell
 git init
 git add .
-git commit -m "Initialisation du projet"
+git commit -m "Initialisation du projet à partir de base-laravel"
+```
 
-4️⃣ Créer un nouveau dépôt GitHub pour ce projet
+4. Créer le dépôt distant sur GitHub
 
-Aller sur https://github.com/new
+-   Allez sur https://github.com/new et créez un nouveau dépôt (ne pas ajouter de README).
 
-Donner un nom au dépôt (ex. nom-du-projet)
+5. Lier le dépôt local au dépôt distant et pousser
 
-Créer le dépôt vide (ne pas cocher README)
+Remplacez l'URL par celle de votre dépôt :
 
-5️⃣ Lier le projet local au nouveau dépôt GitHub
+```powershell
 git branch -M main
-git remote add origin https://github.com/TON-USERNAME/nom-du-projet.git
+git remote add origin https://github.com/TON-USERNAME/mon-projet.git
 git push -u origin main
+```
 
-6️⃣ Installer les dépendances Laravel
+6. Installer les dépendances PHP et préparer l'environnement
+
+```powershell
 composer install
-cp .env.example .env
+Copy-Item .env.example .env
 php artisan key:generate
+```
 
-Configurer ensuite le fichier .env (base de données Supabase, etc.).
+7. Installer les dépendances front-end (si utilisées) et compiler les assets
 
-Exemple de .env :
+```powershell
+npm install
+npm run build
+```
 
-APP_LOCALE=en
-APP_FALLBACK_LOCALE=en
-APP_FAKER_LOCALE=en_US
+8. Configurer `.env`
 
-APP_MAINTENANCE_DRIVER=file
+Éditez le fichier `.env` pour renseigner vos informations (base de données, mail, services externes, etc.).
 
-# APP_MAINTENANCE_STORE=database
+Conseil : utilisez Supabase ou une base locale pour le développement et vérifiez `config/database.php`.
 
-PHP_CLI_SERVER_WORKERS=4
+---
 
-BCRYPT_ROUNDS=12
+Raccourcis utiles
 
-LOG_CHANNEL=stack
-LOG_STACK=single
-LOG_DEPRECATIONS_CHANNEL=null
-LOG_LEVEL=debug
+-   Lancer le serveur de développement : `php artisan serve`
+-   Exécuter les migrations : `php artisan migrate`
+-   Lancer les tests : `vendor\bin\phpunit` ou `php artisan test`
 
-DB_CONNECTION=pgsql
+Notes et bonnes pratiques
 
-# DB_HOST=127.0.0.1
+-   Gardez cette base intacte, clonez-la pour chaque nouveau projet.
+-   Pensez à modifier le nom d'application (`APP_NAME`) et les clés dans `.env`.
+-   Ajoutez un fichier `.gitignore` adapté si vous en modifiez le contenu.
 
-# DB_PORT=3306
+Si vous voulez, je peux :
 
-# DB_DATABASE=laravel
+-   Générer un script PowerShell d'initialisation pour automatiser ces étapes
+-   Ajouter un template `LICENSE` et un `.gitignore` prêt à l'emploi
+-   Adapter le README pour d'autres environnements (macOS / Linux)
 
-# DB_USERNAME=root
+---
 
-# DB_PASSWORD=
-
-DB_URL=
-
-SESSION_DRIVER=database
-SESSION_LIFETIME=120
-SESSION_ENCRYPT=false
-SESSION_PATH=/
-SESSION_DOMAIN=null
-
-BROADCAST_CONNECTION=log
-FILESYSTEM_DISK=local
-QUEUE_CONNECTION=database
-
-CACHE_STORE=database
-
-# CACHE_PREFIX=
+Auteur : Vous pouvez personnaliser le champ auteur et les URL du dépôt selon vos besoins.
